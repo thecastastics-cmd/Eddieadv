@@ -1,0 +1,1096 @@
+<!DOCTYPE html><html><head><title>Eddie's Adventure</title><meta http-equiv="content-type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui=1"><meta charset="UTF-8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="description" content=""><link rel="manifest" href="manifest.json"><link rel="icon" type="image/png" href="icon64.png"><link rel="apple-touch-icon" sizes="180x180" href="icon180.png"><link rel="icon" type="image/png" sizes="32x32" href="icon32.png"><link rel="icon" type="image/png" sizes="16x16" href="icon16.png"><style>html,body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  overflow:hidden;
+  font-family: Verdana;
+}
+.noselect {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+#canvaswrapper {
+  text-align: center ;
+}
+</style><style>@font-face { font-family: "BitCell" ; src: url("fonts/BitCell.ttf") format("truetype"); }</style><style>@font-face { font-family: "Blocktopia" ; src: url("fonts/Blocktopia.ttf") format("truetype"); }</style><style>@font-face { font-family: "EnterCommand" ; src: url("fonts/EnterCommand.ttf") format("truetype"); }</style><style>@font-face { font-family: "PixelOperator" ; src: url("fonts/PixelOperator.ttf") format("truetype"); }</style><script>window.fonts = ["BitCell","Blocktopia","EnterCommand","PixelOperator"]</script></head><body class="noselect custom-cursor" oncontextmenu="return false;"><div id="canvaswrapper"></div><script type="text/javascript">var resources = {"images":[{"file":"icon.png","version":63,"size":385,"properties":{"frames":1,"fps":5}},{"file":"island.png","version":114,"size":2500,"properties":{"frames":1,"fps":5}},{"file":"mobile_landscape.png","version":12,"size":359,"properties":{"frames":1,"fps":5}},{"file":"mountains.png","version":24,"size":2161,"properties":{"frames":1,"fps":5}},{"file":"player_sit.png","version":81,"size":633,"properties":{"frames":5,"fps":3}},{"file":"player_stand.png","version":206,"size":781,"properties":{"frames":4,"fps":5}},{"file":"player_walk.png","version":287,"size":1186,"properties":{"frames":6,"fps":12}},{"file":"poster.png","version":62,"size":23308,"properties":{"frames":1,"fps":5}},{"file":"scene1.png","version":50,"size":2575,"properties":{"frames":1,"fps":5}},{"file":"scene10.png","version":121,"size":8348,"properties":{"frames":1,"fps":5}},{"file":"scene11.png","version":23,"size":1805,"properties":{"frames":1,"fps":5}},{"file":"scene2.png","version":217,"size":5258,"properties":{"frames":1,"fps":5}},{"file":"scene3.png","version":297,"size":6546,"properties":{"frames":1,"fps":5}},{"file":"scene4.png","version":155,"size":7859,"properties":{"frames":1,"fps":5}},{"file":"scene5.png","version":115,"size":7286,"properties":{"frames":1,"fps":5}},{"file":"scene6.png","version":86,"size":5160,"properties":{"frames":1,"fps":5}},{"file":"scene7.png","version":107,"size":12004,"properties":{"frames":1,"fps":5}},{"file":"scene8.png","version":337,"size":17955,"properties":{"frames":1,"fps":5}},{"file":"scene9.png","version":20,"size":1138,"properties":{"frames":1,"fps":5}},{"file":"sprite1.png","version":25,"size":375,"properties":{"frames":1,"fps":5}},{"file":"sprite10.png","version":33,"size":596,"properties":{"frames":1,"fps":5}},{"file":"sprite11.png","version":212,"size":682,"properties":{"frames":6,"fps":4}},{"file":"sprite12.png","version":29,"size":350,"properties":{"frames":2,"fps":2}},{"file":"sprite13.png","version":9,"size":223,"properties":{"frames":1,"fps":5}},{"file":"sprite14.png","version":0,"size":357,"properties":{"frames":5,"fps":3}},{"file":"sprite15.png","version":20,"size":712,"properties":{"frames":5,"fps":5}},{"file":"sprite16.png","version":15,"size":218,"properties":{"frames":1,"fps":5}},{"file":"sprite17.png","version":15,"size":268,"properties":{"frames":1,"fps":5}},{"file":"sprite18.png","version":2,"size":1938,"properties":{"frames":1,"fps":5}},{"file":"sprite2.png","version":0,"size":435,"properties":{"frames":9,"fps":3}},{"file":"sprite3.png","version":0,"size":214,"properties":{"frames":1,"fps":5}},{"file":"sprite4.png","version":12,"size":177,"properties":{"frames":1,"fps":5}},{"file":"sprite5.png","version":35,"size":423,"properties":{"frames":2,"fps":3}},{"file":"sprite6.png","version":45,"size":684,"properties":{"frames":4,"fps":10}},{"file":"sprite7.png","version":131,"size":596,"properties":{"frames":11,"fps":5}},{"file":"sprite8.png","version":0,"size":243,"properties":{"frames":1,"fps":5}},{"file":"sprite9.png","version":5,"size":204,"properties":{"frames":1,"fps":5}},{"file":"title.png","version":20,"size":8682,"properties":{"frames":1,"fps":5}},{"file":"water.png","version":34,"size":327,"properties":{"frames":6,"fps":5}}],"assets":[],"maps":{},"sounds":[],"music":[{"file":"flotsam.mp3","version":1,"size":102457,"properties":{}},{"file":"oldage.mp3","version":1,"size":106471,"properties":{}},{"file":"scuttle.mp3","version":1,"size":118990,"properties":{}}]};
+var graphics = "M1";
+
+</script><script type="text/javascript">var orientation = 'landscape' ;
+var aspect = '4x3' ;
+var ms_libs = [] ;
+window.skip_service_worker = true;
+window.exported_project = true;
+window.ms_use_server = false ;
+</script><script src="compiler.js"></script><script src="parser.js"></script><script src="processor.js"></script><script src="program.js"></script><script src="routine.js"></script><script src="runner.js"></script><script src="token.js"></script><script src="tokenizer.js"></script><script src="transpiler.js"></script><script src="microengine.js"></script></body><script type="text/javascript">//
+//
+// The game is started with the code below.
+// Once you have received the "started" signal (see below),
+// you can do the following:
+// 1) Inject functions or objects into the global context of the microStudio engine, example:
+//
+//   window.player.setGlobal("special_callback",function(x) { console.info(x) }) ;
+//   // Your microScript code can now call the "special_callback" function
+//
+// 2) Call microScript global functions from your JavaScript code, example:
+//
+//   window.player.call("call_me_from_javascript",[10,1000]) ;
+//   // arguments to the function call are provided as an array
+//
+// 3) Run a microScript code snippet from your JavaScript code, example:
+//
+//   window.player.exec("player.position_x = 50",function(result) { console.log(result) ; }) ;
+//
+
+window.addEventListener("load",function() {
+  window.player = new Player(function(event) {
+    if (event.name == "started") {
+      // signal that the game is started
+    }
+    else if (event.name == "log") {
+      // console.info(event.data) ;
+    }
+  }) ;
+  document.body.focus() ;
+}) ;
+
+</script><script id="code" type="text/x-microscript">
+
+
+// file: ending.ms
+function()
+ending=object
+  
+  init=function()
+    endX=0 islandX=300 seaList=[]
+    // create sea lines
+    local yp=10
+    local xspeed=0.08
+    while yp>-global.SH
+      for xp=-global.SW to global.SW by 16
+        if random.next()>0.85 then
+          local dash=object x=xp y=yp speed=xspeed ln=random.nextInt(2)+5 end
+          seaList.push(dash)
+        end
+      end
+      yp-=4 xspeed+=0.025
+    end
+  end
+
+  update=function()
+    endX-=0.1.5 if endX<-global.SW then endX+=global.SW end
+    islandX-=0.3 
+    if islandX<45 then
+      global.gamemode="title" storage.set("lv",0) title.init()
+      global.mus.stop() global.mus=audio.playMusic("scuttle",0.3,true)
+      return
+    end
+    // update sea lines
+    for sl in seaList
+      sl.x-=sl.speed
+      if sl.x<-SW then sl.x+=SW*2 end
+    end
+  end
+
+  draw=function()
+    screen.setScale(global.SC,global.SC)
+    screen.setLinearGradient(0,100,0,-100,"rgb(0,85,255)","rgb(126,227,227)")
+    screen.fillRect(0,0,global.SW,global.SH)
+    screen.setLinearGradient(0,100,0,-100,"rgb(44,95,198)","rgb(0,4,37)")
+    screen.setAlpha(0.8)
+    screen.drawSprite("mountains",endX,12) screen.drawSprite("mountains",endX+global.SW,12)
+    screen.fillRect(0,-20,global.SW,global.SH/1.7)
+    screen.setAlpha(1)
+    screen.setScale(1,1)
+    // draw sea lines
+    screen.setColor("rgba(100,150,200,0.4)")
+    for sl in seaList
+      screen.drawLine(sl.x,sl.y,sl.x+sl.ln,sl.y)
+    end
+    screen.setAlpha(1)
+    // --
+    screen.drawSprite("island",islandX,-14,60,80)
+    screen.drawSprite("sprite18",-170-endX*2,-global.SH/4+sin(endX))
+    screen.drawSprite("player_sit",-175-endX*2,-global.SH/4+5+sin(endX))
+    screen.drawText("Back home at last, we did it. Have a castastic day!",0,-67,10,"#C90")
+    screen.setColor("#000")
+    screen.fillRect(-global.SW-100,0,200,global.SH*2)
+    screen.fillRect(global.SW+100,0,200,global.SH*2)
+  end
+
+end
+
+end()
+
+
+
+// file: fade.ms
+function()
+fade=object
+  
+  init=function()
+    fadeSpeed=0.1 fadeAlpha=1.0
+  end
+  
+  begin=function(speed=0.03)
+    fadeSpeed=speed fadeAlpha=1.0
+    if fadeSpeed<0.0 then fadeAlpha=0.0 end
+  end
+  
+  update=function()
+    fadeAlpha=clamp(fadeAlpha-fadeSpeed,0,1)
+  end
+  
+  draw=function()
+    if fadeAlpha>0.0 then
+      screen.setAlpha(fadeAlpha)
+      screen.setBlending("source-atop")
+      screen.fillRect(0,0,screen.width,screen.height,"rgb(0,0,0)")
+    end
+  end
+  
+end
+end()
+
+
+
+// file: items.ms
+function()
+/* About item ID's
+  1-50 = sprite
+  51-98 = spawn point
+  99 = water marker
+  100+ = collision line with vx/vy properties
+*/
+
+
+items=object
+  
+  init=function()
+    ilist=[] isel=0 psel=0 selCol=0 insertMode=0
+  end
+
+  newLine=function(nid,nx1,ny1,nx2,ny2,nvx,nvy)
+    local pt1=object x=nx1 y=ny1 end
+    local pt2=object x=nx2 y=ny2 end
+    local i=object
+      id=nid p1=pt1 p2=pt2 vx=nvx vy=nvy
+    end
+    return i
+  end
+  
+  newPoint=function(nid,nx1,ny1,isHidden)
+    local pt1=object x=nx1 y=ny1 end
+    local i=object
+      id=nid p1=pt1 hidden=isHidden
+    end
+    return i
+  end
+  
+  collideLine=function(zx,zy)
+    for i in ilist
+      if i.id>=100 then
+        local thisline=[i.p1.x,i.p1.y,i.p2.x,i.p2.y]
+        local thiscircle=[zx,zy,2]
+        if lineCircleCollide(thisline,thiscircle) then return i end
+      end
+    end
+    return 0
+  end
+  
+  nearSpawnPoint=function(zx,zy)
+    local SPDIST=7
+    for i in ilist
+      if i.id>=51 and i.id<=98 then
+        if abs(i.p1.x-zx)<SPDIST and abs(i.p1.y-zy)<SPDIST then return i end
+      end
+    end
+    return 0
+  end
+  
+  nearSprite=function(zx,zy)
+    local SDIST=10
+    for i in ilist
+      if i.id>=1 and i.id<=50 then
+        if i.hidden==false then
+          if abs(i.p1.x-zx)<SDIST and abs(i.p1.y-zy)<SDIST then return i end
+        end
+      end
+    end
+    return 0
+  end
+
+  update=function()
+    if global.gamemode!="edit" then return end
+    if keyboard.press.INSERT then insertMode=1-insertMode end
+    if insertMode then
+      if keyboard.press.L then ilist.push(newLine(100,mouse.x,mouse.y,mouse.x+30,mouse.y+20,0,0)) insertMode=0 end
+      if keyboard.press.S then ilist.push(newPoint(1,mouse.x,mouse.y,false)) insertMode=0 end
+      if keyboard.press.P then ilist.push(newPoint(51,mouse.x,mouse.y,false)) insertMode=0 end
+      if keyboard.press.W then ilist.push(newPoint(99,0,-41,false)) insertMode=0 end
+    else
+      if keyboard.press.R then scenes.report() end
+      if keyboard.press.2 then scenes.go(scenes.num+1) end
+      if keyboard.press.1 then scenes.go(scenes.num-1) end
+      if isel then
+        if keyboard.press.X then 
+          isel.vx+=1 if isel.vx==2 then isel.vx=-1 end
+        end
+        if keyboard.press.Y then 
+          isel.vy+=1 if isel.vy==2 then isel.vy=-1 end
+        end
+        if keyboard.press.I then
+          if keyboard.SHIFT then isel.id-=1 else isel.id+=1 end
+        end
+        if keyboard.press.H and isel.id<=50 then isel.hidden=1-isel.hidden end
+        if keyboard.press.DELETE then psel=0 ilist.removeElement(isel) isel=0 end
+      end 
+    end
+    if not mouse.pressed then
+      isel=0 psel=0 
+      for i in ilist
+        if pointNear(mouse.x,mouse.y,i.p1.x,i.p1.y) then
+          selCol="#C00" isel=i psel=i.p1
+        end
+        if i.p2 then
+          if pointNear(mouse.x,mouse.y,i.p2.x,i.p2.y) then
+            selCol="#0C0" isel=i psel=i.p2
+          end
+        end
+      end
+    end
+    if mouse.pressed and psel then
+      psel.x=mouse.x psel.y=mouse.y
+    end
+  end
+  
+  drawSprites=function()
+    for i in ilist
+      if i.id<=50 and i.hidden==false then
+        screen.drawSprite("sprite"+i.id,i.p1.x,i.p1.y)
+      end
+    end
+  end
+  
+  draw=function()
+    for i in ilist
+      if i.id<=50 then
+        screen.drawSprite("sprite"+i.id,i.p1.x,i.p1.y)
+      elsif i.id<=98 then
+        screen.drawRound(i.p1.x,i.p1.y,4,4,"#C44")
+      elsif i.id==99 then
+        screen.drawSprite("water",i.p1.x,i.p1.y)
+      else
+        screen.drawLine(i.p1.x,i.p1.y,i.p2.x,i.p2.y,"#948")
+      end
+      screen.drawRect(i.p1.x,i.p1.y,2,2,"#CCC")
+      if i.p2 then screen.drawRect(i.p2.x,i.p2.y,2,2,"#CCC") end
+    end
+    if psel then screen.drawRect(psel.x,psel.y,2,2,selCol) end
+    if insertMode then 
+      screen.drawText("INSERT - [L]ine [S]prite [P]oint [W]ater",0,56,10,"rgb(85,255,85)")
+    else
+      screen.drawText("[INS] - Toggle to insert mode",0,56,10,"#777")
+      if isel then
+        local txt="id="+isel.id+"  Change with [I]/[SHIFT+I]"
+        if isel.id>=100 then txt+=" vx="+isel.vx+",vy="+isel.vy end
+        if isel.id<=50 then txt+=" hidden="+isel.hidden end
+        screen.drawText(txt,0,66,10,"rgb(85,255,85)")
+      end
+    end
+  end
+
+end
+
+end()
+
+
+
+// file: lib/jimb007/touchbuttons/touchbuttons.ms
+function()
+// -- Touch buttons for mobile touch screen input
+// -- Add either a classic PUSH BUTTON (default) or a toggle type.
+// -- NOTE: For TOGGLE buttons the width is calculated
+// --       based on its give height.
+// ***************************************************************
+touchbuttons=object
+  buttonlist=[]
+  font=""
+  clicked=0
+  init=function()
+    buttonlist=[]
+    font="Blocktopia"
+    hintfont="EnterCommand"
+  end
+  // Add a button. Params:
+  //   idlabel      - text label to appear in button
+  //   fsize        - font size
+  //   xpos,ypos    - x and y position of button
+  //   width,height - width and height of button
+  //   r,g,b        - colour of text label
+  //   (typ)        - PUSH (default) or TOGGLE
+  add=function(idlabel,fsize,xpos,ypos,width,height,r,g,b,typ="PUSH",kb="",gp="")
+    if typ=="TOGGLE" then width=height*2 end
+    newbutton=object
+      enabled=true visible=true active=false
+      whichtype=typ toggled=0 
+      label=idlabel fontsize=fsize
+      x=xpos y=ypos w=width h=height
+      mcol=rgbToString(r,g,b)
+      scol=rgbToString(r-38,g-38,b-38)
+      kbInput=kb gpInput=gp
+    end
+    buttonlist.push(newbutton)
+    return newbutton
+  end
+  // --------------------------------
+  update=function()
+    clicked=0
+    if touch.press then
+      for btn in buttonlist
+        if btn.enabled and btn.visible then
+          for t in touch.touches
+            btn.active=false
+            if abs(btn.x-t.x)<=btn.w*0.5 and abs(btn.y-t.y)<=btn.h*0.5 then
+              btn.active=true btn.toggled=1-btn.toggled
+              clicked=btn
+            end
+          end
+        end
+      end
+    end
+    if touch.release then
+      for btn in buttonlist btn.active=false end
+    end
+    // check keyboard or gamepad
+    for btn in buttonlist
+      if btn.kbInput then
+        if keyboard.press[btn.kbInput] then clicked=btn btn.toggled=1-btn.toggled end
+      end
+      if btn.gpInput then
+        if gamepad.press[btn.gpInput] then clicked=btn btn.toggled=1-btn.toggled end
+      end
+    end
+  end
+  // ------------------------------
+  draw=function()
+    screen.setFont(font)
+    local c1=""
+    local c2=""
+    local txtcol=""
+    for btn in buttonlist
+      if btn.visible then
+        screen.setFont(font)
+        if btn.enabled then
+          c1=btn.scol c2=btn.mcol txtcol=rgbToString(180+btn.active*50,180+btn.active*50,180)
+        else
+          c2="rgb(90,90,90)" c1="rgb(75,75,75)" txtcol="rgb(75,75,75)"
+        end
+        if btn.whichtype=="PUSH" then
+          screen.setDrawAnchor(0,0)
+          local w3=btn.w*0.2
+          local lpos=btn.x-btn.w*0.5+w3*0.5
+          screen.fillRect(btn.x,btn.y,btn.w,btn.h,"rgb(30,30,30)")
+          screen.fillRect(lpos,btn.y,w3,btn.h,"rgb(16,142,58)")
+          screen.setDrawAnchor(-1,0)
+          screen.drawText("►  "+btn.label,lpos-3,btn.y-btn.active,btn.fontsize,txtcol)
+          screen.setDrawAnchor(0,0)
+        end
+        if btn.whichtype=="TOGGLE" then
+          screen.setDrawAnchor(0,0)
+          screen.fillRoundRect(btn.x,btn.y,btn.h*2,btn.h,7,c1)
+          screen.fillRoundRect(btn.x-btn.h/2+btn.toggled*btn.h,btn.y,btn.h*0.8,btn.h*0.8,7,txtcol)
+          screen.setDrawAnchor(1,0)
+          ShadowText(btn.label,btn.x-btn.h-5,btn.y,btn.fontsize,txtcol)
+          screen.setDrawAnchor(0,0)
+        end
+        local htext=""
+        if btn.kbInput then htext+="Keyboard  "+btn.kbInput end
+        if btn.gpInput then htext+=" / Gamepad  "+btn.gpInput end
+        if htext then
+          screen.setFont(hintfont)
+          screen.drawText(htext,0,btn.y-btn.fontsize-4,btn.fontsize,"rgb(10,10,10)")
+        end
+      end
+    end
+  end
+end
+
+// =========================
+// HELPERS
+// =========================
+rgbToString=function(r,g,b) "rgb("+r+","+g+","+b+")" end
+
+ShadowText=function(msg,x,y,sz,col)
+  screen.drawText(msg,x,y-1,sz,"rgb(15,15,15)")
+  screen.drawText(msg,x,y,sz,col)
+end
+
+
+
+end()
+
+
+
+// file: lib/jimb007/touchcontrols/touchcontrols.ms
+function()
+// -- Analogue thumb stick control for mobile touch screen input
+// -- Add additonal action buttons with addbutton() function.
+// ***************************************************************
+touchcontrols=object
+  cx=-88           // Thumb stick centre X position
+  cy=-44            // Thumb stick centre Y position
+  outerdia=64       // Thumb stick outer diameter
+  stickx=0          // Thumb stick centre stick X position
+  sticky=0          // Thumb stick centre stick Y position
+  stickdia=30       // Thumb stick centre stick size
+  distance=0        // Distance of thumb stick from centre
+  angle=0           // Thumb stick directional angle (0 .. 359)
+  force=0           // Thumb stick force (0.0 .. 1.0)
+  deadzone=7        // Thumb stick dead zone before xdir and ydir registers
+  xdir=0 ydir=0     // XDIR and YDIR (-1.0 .. +1.0)
+  active=false      // Only true if user is interacting with the thumbstick
+  buttons=[]        // List of added action buttons
+  inactivecol="rgb(150,150,150)" // inactive colour of controls
+  activecol="rgb(0,170,255)"     // active colour of controls
+  transparency=0.7                // Transparency of the controls
+  thickness=2                   // Thickness of the line/circle rendering
+  font="PixelOperator"
+  // ----------------------------------------
+  init=function()
+    stickx=cx sticky=cy
+    buttons=[]
+  end
+  // ----------------------------------------
+  addbutton=function(idlabel,xpos,ypos,defaultdiameter=30)
+    newactionbutton=object
+      label=idlabel x=xpos y=ypos dia=defaultdiameter active=false
+      singletap=false activecounter=0
+    end
+    buttons.push(newactionbutton)
+    return newactionbutton
+  end
+  // ----------------------------------------
+  update=function()
+    inthumbstickarea=false
+    // touch detected
+    if touch.touching then
+      local dst=0
+      // check if inside thumbstick area
+      for t in touch.touches
+        if dist2d(cx,cy,t.x,t.y)<outerdia*1.5 then inthumbstickarea=true end
+      end
+      // update the thumbstick
+      for t in touch.touches
+        dst=dist2d(cx,cy,t.x,t.y)
+        if dst<=(outerdia*0.5)+(outerdia*active) then
+          active=true
+          distance=min(dst,outerdia/2)
+          angle=atan2d(t.y-cy,t.x-cx)+180
+          stickx=cx-cosd(angle)*distance
+          sticky=cy-sind(angle)*distance
+          force=distance/outerdia*2
+          xdir=0 ydir=0
+          if abs(stickx-cx)>deadzone then xdir=(stickx-cx)/outerdia*2 end
+          if abs(sticky-cy)>deadzone then ydir=(sticky-cy)/outerdia*2 end
+        end
+      end
+      // check if inside an action button area
+      for btn in buttons
+        btn.active=false
+        for t in touch.touches
+          if dist2d(btn.x,btn.y,t.x,t.y)<btn.dia/2 then
+            btn.active=true
+          end
+        end
+        if btn.active then
+          btn.activecounter+=1
+          if btn.singletap and btn.activecounter>1 then btn.active=false end
+        else
+          btn.activecounter=0 
+        end
+      end
+    end
+    // reset the thumbstick when input is too far away
+    if inthumbstickarea==false then 
+      active=false
+      distance=0 force=0 angle=0
+      stickx=cx sticky=cy xdir=0 ydir=0
+    end
+    // reset the thumbstick and buttons when no touch points detected
+    if touch.release then
+      active=false
+      distance=0 force=0 angle=0
+      stickx=cx sticky=cy xdir=0 ydir=0
+      for btn in buttons btn.active=false btn.activecounter=0 end
+    end
+  end
+  // ----------------------------------------
+  draw=function()
+    local col=""
+    screen.setAlpha(transparency) screen.setLineWidth(thickness)
+    col=inactivecol
+    if active then col=activecol end
+    screen.drawRound(cx,cy,outerdia,outerdia,col)
+    screen.fillRound(stickx,sticky,stickdia,stickdia,col)
+    screen.setFont(font)
+    for btn in buttons
+      col=inactivecol
+      if btn.active then col=activecol end
+      screen.drawRound(btn.x,btn.y,btn.dia,btn.dia,col)
+      screen.drawText(btn.label,btn.x,btn.y-1,8,col)
+    end
+    screen.setAlpha(1) screen.setLineWidth(1)
+  end
+end
+
+// ----------------------------------------
+// HELPERS
+// ----------------------------------------
+dist2d=function(x1,y1,x2,y2) sqrt((x2-x1)^2+(y2-y1)^2) end
+sgn=function(v) (v>0)-(v<0) end
+
+
+end()
+
+
+
+// file: main.ms
+function()
+// Written by JimB007 for the microStudio players everywhere
+// 05/01/2023 - Updated for MicroBox
+
+init = function()
+  screen.setFont("EnterCommand")
+  SW=128 SH=96 SC=2
+  landscapemode=true
+  title.init() sfx.init() fade.init()
+  gamemode="title"
+  mus=object stop=function() end end
+  mus=audio.playMusic("scuttle",0.3,true)
+end
+
+newgame=function()
+  items.init() scenes.init() fade.init()
+  scenes.load() scenes.go(1)
+  player.init()
+  Save() gamemode="play"
+  scenes.msg("The adventure~begins ..")
+  mus.stop() mus = audio.playMusic("oldage",0.3,true)
+end
+
+continuegame=function()
+  items.init() scenes.init() fade.init()
+  player.init() Load()
+  scenes.go(scenes.num)
+  gamemode="play"
+  mus.stop() mus = audio.playMusic("oldage",0.3,true)
+end
+
+ahoj=function()
+  ending.init()
+  gamemode="ending" storage.set("lv",0)
+  mus.stop() mus = audio.playMusic("flotsam",0.3,false)
+end
+
+update = function()
+  // Check for landscape mode
+  if screen.width<screen.height then landscapemode=false end
+  if not landscapemode then
+    if screen.width>screen.height then
+      landscapemode=true
+      return
+    end
+  end
+  // --
+  fade.update()
+  if gamemode=="ending" then ending.update() return end
+  if gamemode=="title" then title.update() return end
+  if keyboard.press.ESCAPE then 
+    Save() gamemode="title" 
+    mus.stop() mus=audio.playMusic("scuttle",0.3,true)
+  end
+  if keyboard.press.E then 
+    if gamemode=="play" then 
+      gamemode="edit" SC=1 mus.stop()
+    else
+      gamemode="play" SC=2
+    end
+  end
+  items.update()
+  player.update()
+end
+
+sleep 40 milliseconds
+dt=1000/30
+draw=function() //every dt milliseconds do
+  screen.clear()
+  // Check for landscape mode
+  if not landscapemode then
+    screen.drawText("Turn device to landscape",0,0,9,"rgb(227,50,168)")
+    screen.drawSprite("mobile_landscape",0,-20,32,16)
+    return
+  end
+  // --
+  if gamemode=="ending" then ending.draw() return end
+  if gamemode=="title" then title.draw() return end
+  screen.setScale(SC,SC)
+  scenes.draw()
+  if gamemode=="edit" then items.draw() else items.drawSprites() end
+  player.draw()
+  scenes.message_draw()
+  screen.setScale(1,1)
+  fade.draw()
+  if gamemode=="edit" then
+    screen.drawText("X="+floor(mouse.x)+"  Y="+floor(mouse.y),0,78,8,"rgb(85,255,198)")
+    screen.drawText("SCENE: "+scenes.num+"  [1]/[2] to change",-50,88,7,"#888")
+  end
+end
+
+Load=function()
+  local fetch=storage.get
+  if fetch("lv")==0 then return end
+  scenes.num=fetch("lv")
+  scenes.scenelist=fetch("sl")
+  player.x=fetch("px")
+  player.y=fetch("py")
+end
+
+Save=function()
+  local store=storage.set
+  store("lv",scenes.num)
+  store("sl",scenes.scenelist)
+  store("px",player.x)
+  store("py",player.y)
+end
+
+
+
+end()
+
+
+
+// file: player.ms
+function()
+player=object 
+
+  init=function()
+    anim="player_stand" x=-30 y=14 flipDir=1 speed=0.7
+    tx=x ty=y
+    touchcontrols.init()
+    escapebutton=touchcontrols.addbutton("<",-global.SW+30,global.SH-30,30)
+    escapebutton.singletap=true
+  end
+  
+  placeAt=function(itemID)
+    tx=itemID.p1.x ty=itemID.p1.y+12
+    if tx>global.SW/2.8 then tx-=8 end
+    if tx<-global.SW/2.8 then tx+=8 end
+    if ty>global.SH/4 then ty-=8 end
+    if ty<-global.SH/4 then ty+=8 end
+    x=tx y=ty
+  end
+  
+  update=function()
+    touchcontrols.update()
+    if escapebutton.active then 
+      global.Save() global.gamemode="title" 
+      global.mus.stop() global.mus=audio.playMusic("scuttle",0.3,true)  
+    end
+    local xdir=inputXDir()
+    local ydir=inputYDir()
+    if xdir==0 then xdir=sgn(touchcontrols.xdir) end
+    if ydir==0 then ydir=sgn(touchcontrols.ydir) end
+    anim="player_stand"
+    if xdir or ydir then
+      anim="player_walk"
+      if xdir!=0 then flipDir=xdir end
+      local thisItem=items.collideLine(tx+xdir,ty+ydir-12)
+      if thisItem then
+        if ydir then tx+=thisItem.vx end
+        if xdir then ty+=thisItem.vy end
+        if xdir-=thisItem.vx then xdir=0 end
+        if ydir-=thisItem.vy then ydir=0 end
+        anim="player_stand"
+        scenes.processLineID(thisItem.id)
+      end
+      thisItem=items.nearSpawnPoint(tx,ty-12)
+      if thisItem then scenes.processSpawnID(thisItem.id) end
+      thisItem=items.nearSprite(x,y-12)
+      if thisItem then scenes.processSpriteID(thisItem.id) end
+    end
+    tx+=xdir*speed ty+=ydir*speed
+    x=lerp(x,tx,0.45) y=lerp(y,ty,0.45)
+  end
+  
+  draw=function()
+    screen.setDrawScale(flipDir,1)
+    screen.drawSprite(anim,x,y-4,18,18)
+    screen.setDrawScale(1,1)
+    screen.setScale(1,1)
+    if title.showcontrols.toggled then touchcontrols.draw() end
+    screen.setScale(SC,SC)
+    screen.setFont("EnterCommand")
+   // screen.drawRound(x,y-12,4,4,"rgb(255,255,255)")
+  end
+    
+end
+
+
+end()
+
+
+
+// file: scenes.ms
+function()
+scenes=object
+  
+  init=function()
+    CHOFFS=301
+    scenelist=[]
+    num=1
+    sd=[] gradstart=[] grad=[] bcol=[]
+    msgLines=0 msgTimer=0 msgX=14 msgY=34 msgW=0 msgH=0 msgSIZE=7
+    waterlevel=0
+    initSceneData() initGradients()
+  end
+
+  initSceneData=function()
+    sd[1]="ĮĻĭĮƐĭĄĭƑåĺŴĬĭĬƑßįĤħĭĮƑčħŒĦĭĮŠõĲĭƑœĦžĦĭĭŪũĪĭƒĕĎİŏĭĭ"
+    sd[2]="šŤĲĭƑãħĆğĭĮƑĆğĞğĭĮƑĞğĶĨĭĮƑĶĨŹĮĭĮƑÚĵČİĭĬƑĒĳĶšĮĬƑŲĹĭĳĭĬƑĭĳĮĽĬĭƑĮĽōşĬĮƐĭĄĭİĄĮĭƓėłüďĮĭıýĵĮŢĻŖĭŤòīĭ"
+    sd[3]="ƑįôľĐĮĬƑľĐĀĖĭĮƑĀĖáďĭĮƑŃôŖĔĬĮƑŖĔŭĝĭĮƑŦĖŭĻĬĭƑűĨŔŎĬĬƑŋŃäńĭĬƑäĝüĥĭĬƑüĥĘħĭĬƑĘħĔİĮĮƑĔİÜķĭĮţĽýĭŦ÷ļĭŨõĚĭĲŖŃĭƑŊļņōĬĭƑŉļŧľĭĬ"
+    sd[4]="ƑŗģųĥĭĮƑŗģĻĘĬĮƑĻĘċėĭĮƑĐĎñıĮĭƑĀēĂŋĮĭƑèĠıœĭĬƑÚłőĻĭĬƑĮňŊĳĬĬƑŊĳųĳĭĬťťīĭƐĭĄĭĮĨķĭľċĪĮ"
+    sd[5]="ƑħŤĈĻĮĭƑüļűĶĭĮƑĻŧįňĬĭƑįňŲŅĭĬƑåĞďğĭĬƑďğĩĤĭĬƑĩĤŔĘĭĬƑŔĘųģĭĬƑåďĦčĭĮƑĦčĵĄĭĮƑĵĄœĆĭĮƑœĆšĐĭĮƑšĐŷēĭĮŧŧľĭũŧĘĭŬĪŘĭŭñĘĭķýęĭƕĎīÿćĮĭ"
+    sd[6]="ƑçİąįĭĭƑąįğħĭĬƑğħŎħĭĬƑáĦ÷ĦĭĭƑ÷ĦĉğĭĮƑĉğŌğĭĭƔĬĬĥęĭĭūòĩĭƐĭĄĭƑŎĨŲĚĭĬƑŌğűĐĭĮĵōĭĭĴĮĽĭƘķĭıęĭĭŴŪĘĭ"
+    sd[7]="ƑáĶđĳĭĬƑđĳŵķĭĬƑåĩĒĪĭĮƑĒīĢħĮĮƑĢħģĐĮĭƑģĐġøĮĬƑűĮŅĪĭĮƑŅĪŅģĬĭƑŅģťĚĭĬƑťĚťďĭĭƑťďĴďĭĭƑĴďİùĬĬůòįĭŰŧĲĭŮĩýĭĻøįĭƗČġċńĮĭ"
+    sd[8]="Ƒ÷ĬĺĭĭĬƑĄĲčĊĮĮƑčĊŋČĭĮƑŋČřĢĭĮƑřĢűĥĭĮƑĕĵĜĚĬĬƑĜĚľĘĭĬƑľĘŘĭĭĬƑŘĭŴĭĭĭŲūĩĭĸĐĦĭƖ÷ęğĜĭĭĹĒĥĮįĪĪĭƚýĝĬĞĭĬ"
+    sd[9]="ƑæĭńįĭĭƑßķŒĸĭĭƑĤġĤłĬĭĶěĻĭűñĲĭļıĐĮ"
+    sd[10]="ƑńċŴĐĭĮƑŌĈċĢĮĮƑĐĘęŉĮĬƑĎľŦņĭĬƑŖŎřĭĭĭƑţıĥĴĭĮƑĥĴĦģĬĭƑĦģűĞĭĬųũĘĭĽŏĻĭ"
+    sd[11]="ƐĭĄĭŵĊċĭƑæđűĎĭĬƑçąŶĈĭĮƙćĘ÷ăĭĭŶńČĭĿŘĊĭ"
+  end
+
+  initGradients=function()
+    grad[1]=["rgb(19,120,170)","rgb(94,170,170)"]
+    grad[2]=["rgb(76,107,170)","rgb(76,170,139)"]
+    grad[3]=["rgb(38,82,170)","rgb(79,121,142)"]
+    grad[4]=["rgb(22,81,198)","rgb(16,142,142)"]
+    grad[5]=["",""]
+    grad[6]=["rgb(38,126,170)","rgb(57,170,170)"]
+    grad[7]=["rgb(25,25,113)","rgb(84,113,25)"]
+    grad[8]=["rgb(0,0,142)","rgb(142,142,16)"]
+    grad[9]=["rgb(19,19,170)","rgb(16,142,142)"]
+    grad[10]=["",""]
+    grad[11]=["rgb(22,81,198)","rgb(76,227,227)"]
+  end
+  
+  load=function()
+    scenelist=[]
+    for s=1 to sd.length-1
+     scenelist[s]=decode(sd[s])
+    end
+  end
+  
+  go=function(sceneNumber)
+    if sceneNumber<1 then sceneNumber=1 end
+    num=sceneNumber waterlevel=0
+    if scenelist[num]==0 then scenelist[num]=[] end
+    items.init()
+    items.ilist=scenelist[num]
+    waterlevel=0
+    for i in scenelist[num]
+      if i.id==99 then scenes.waterlevel=i.p1.y end
+    end
+    fade.begin(0.05)
+    Save()
+  end
+  
+  report=function()
+    local rstring=""
+    for i in items.ilist
+      rstring+=UTF(i.id+CHOFFS)
+      rstring+=UTF(i.p1.x+CHOFFS)+UTF(i.p1.y+CHOFFS)
+      if i.id<100 then
+        rstring+=UTF(i.hidden+CHOFFS)
+      else
+        rstring+=UTF(i.p2.x+CHOFFS)+UTF(i.p2.y+CHOFFS)
+        rstring+=UTF(i.vx+CHOFFS)+UTF(i.vy+CHOFFS)
+      end
+    end
+    print("sd["+num+"]="+String.fromCharCode(34)+rstring+String.fromCharCode(34))
+  end
+  
+  decode=function(str)
+    local i=0
+    local newList=[]
+    while i<str.length
+      local cid=Chr(str[i+0])-CHOFFS
+      local cx1=Chr(str[i+1])-CHOFFS
+      local cy1=Chr(str[i+2])-CHOFFS
+      if cid<100 then
+        if cid==99 then waterlevel=cy1 end
+        local chidden=Chr(str[i+3])-CHOFFS
+        newList.push(items.newPoint(cid,cx1,cy1,chidden))
+        i+=4
+      else
+        local cx2=Chr(str[i+3])-CHOFFS
+        local cy2=Chr(str[i+4])-CHOFFS
+        local cvx=Chr(str[i+5])-CHOFFS
+        local cvy=Chr(str[i+6])-CHOFFS
+        newList.push(items.newLine(cid,cx1,cy1,cx2,cy2,cvx,cvy))
+        i+=7
+      end
+    end
+    return newList
+  end
+  
+  draw=function()
+    screen.setLinearGradient(0,100,0,-100,grad[num][0],grad[num][1])
+    screen.fillRect(0,0,global.SW,global.SH)
+    screen.drawSprite(sprites["scene"+num],0,0)
+    if not global.editMode then
+      if waterlevel!=0 then 
+        for w=-global.SW/2+8 to global.SW/2-8 by 16
+          screen.drawSprite("water",w,waterlevel)
+        end
+      end
+    end
+  end
+
+  msg=function(thisMessage)
+    msgLines=thisMessage.split("~")
+    msgW=0 msgH=0
+    for numlines=1 to msgLines.length
+      msgH+=msgSIZE
+      msgW=max(msgW,screen.textWidth(msgLines[numlines-1],msgSIZE))
+    end
+    msgW+=4
+    msgTimer=160
+  end
+  
+  message_draw=function()
+    if msgTimer and msgLines!="" then
+      screen.setAlpha(0.4)
+      screen.fillRect(msgX+2,msgY-2,msgW,msgH,"#000")
+      screen.setAlpha(1)
+      screen.fillRect(msgX,msgY,msgW,msgH,"rgb(227,227,76)")
+      local yp=msgY+(msgH/2)-(msgSIZE/2)+1
+      for txt in msgLines
+        screen.drawText(txt,msgX,yp,msgSIZE,"#222")
+        yp-=msgSIZE
+      end
+      msgTimer-=1
+      if msgTimer==0 then msgLines=0 end
+      end
+  end
+  
+  get=function(s,matchID)
+    for i in scenelist[s]
+      if i.id==matchID then return i end
+    end
+  end
+  
+  remove=function(thisScene,thisID)
+    scenelist[thisScene].removeElement(get(thisScene,thisID))
+  end
+
+  show=function(thisScene,thisID)
+    get(thisScene,thisID).hidden=false
+  end
+  
+  hide=function(thisScene,thisID)
+    get(thisScene,thisID).hidden=true
+  end
+  
+  change=function(thisScene,thisID,newID)
+    get(thisScene,thisID).id=newID
+  end
+  
+  processLineID=function(ID)
+    if ID==101 then msg("There must be a~way to cross here") end
+    if ID==102 then msg("This barrier is~signal operated") end
+    if ID==103 then msg("A boating ticket is required") end
+    if ID==104 then msg("I guess I need a pencil farmer~to clear this bail") end
+    if ID==105 then msg("Frank the pencil removed the bail~blocking the path") remove(5,10) remove(5,104) remove(8,105) sfx.bail() end
+    if ID==106 then msg("Flooded. Now where is the~reservoir control pump?") end
+    if ID==107 then msg("Go and find~the life jacket") end
+    if ID==108 then msg("There is no~turning back now") end
+    global.Save()
+  end
+  
+  processSpriteID=function(ID)
+    if ID==1 and num==4 then remove(4,1) remove(1,101) remove(2,2) show(1,1) msg("I can now ...~walk the plank!") sfx.plank() end
+    if ID==5 then change(3,5,6) remove(2,102) remove(2,3) show(2,4) msg("Barrier opened") sfx.barrier() end
+    if ID==12 then remove(8,12) remove(6,103) show(4,17) msg("A boating ticket.~Freedom is close") sfx.ticket() end
+    if ID==9 then show(9,15) change(9,9,13) remove(7,14) remove(7,106) msg("That should clear~the flooded path") sfx.lever() end
+    if ID==16 then remove(10,16) remove(8,11) remove(8,105) remove(8,109) show(8,12) msg("A tool box.~Frank may want this") sfx.pickup() end
+    if ID==17 then remove(4,17) remove(6,107) remove(6,7) remove(6,8) msg("A life jacket.~I am all set~for sailing!") sfx.pickup() end
+    global.Save()
+  end
+  
+  processSpawnID=function(ID)
+    if ID==51 then go(2) player.placeAt(get(2,52)) end
+    if ID==52 then go(1) player.placeAt(get(1,51)) end
+    if ID==53 then go(3) player.placeAt(get(3,54)) end
+    if ID==54 then go(2) player.placeAt(get(2,53)) end
+    if ID==55 then go(4) player.placeAt(get(4,56)) end
+    if ID==56 then go(2) player.placeAt(get(2,55)) end
+    if ID==57 then go(5) player.placeAt(get(5,58)) end
+    if ID==58 then go(3) player.placeAt(get(3,57)) end
+    if ID==59 then go(5) player.placeAt(get(5,60)) end
+    if ID==60 then go(3) player.placeAt(get(3,59)) end
+    if ID==61 then go(6) player.placeAt(get(6,62)) end
+    if ID==62 then go(1) player.placeAt(get(1,61)) end
+    if ID==63 then go(7) player.placeAt(get(7,65)) end
+    if ID==64 then go(10) player.placeAt(get(10,70)) end
+    if ID==65 then go(5) player.placeAt(get(5,63)) end
+    if ID==66 then go(8) player.placeAt(get(8,69)) end
+    if ID==67 then go(9) player.placeAt(get(9,68)) end
+    if ID==68 then go(7) player.placeAt(get(7,67)) end
+    if ID==69 then go(7) player.placeAt(get(7,66)) end
+    if ID==70 then go(5) player.placeAt(get(5,64)) end
+    if ID==71 then go(11) player.placeAt(get(11,72)) end
+    if ID==73 then ahoj() end
+    global.Save()
+  end
+  
+end
+
+end()
+
+
+
+// file: sfx.ms
+function()
+sfx=object
+  init=function()
+    pickup=function() audio.beep("volume 40 tempo 1400 span 58 square B6 C7 E6") end
+    ticket=function() audio.beep("volume 30 tempo 550 sine span 60 C5 E4 C5 - D5 F5 C5") end
+    lever=function () audio.beep("volume 40 tempo 850 span 50 noise C3 C4 G3") end
+    barrier=function() audio.beep("volume 40 tempo 1250 sine C7 D6 noise tempo 1300 F7 - C5 C5") end
+    plank=function() audio.beep("volume 30 tempo 1750 noise C1 C1 - - C1 C1") end
+    bail=function() audio.beep("volume 30 tempo 1750 noise span 40 C1 - C1 - - C1 C1") end
+  end
+end
+end()
+
+
+
+// file: title.ms
+function()
+title=object
+  
+  init=function()
+    touchbuttons.init()
+    newgame=touchbuttons.add("NEW GAME",7,0,8,100,14,200,200,200,"PUSH","N","X")
+    continuegame=touchbuttons.add("CONTINUE GAME",7,0,-20,100,14,200,200,200,"PUSH","C","A")
+    continuegame.enabled=true
+    if storage.get("lv")==0 then continuegame.enabled=false end
+    //exitgame=touchbuttons.add("EXIT GAME",7,0,-45,100,14,200,50,50,"PUSH","ESCAPE","Y")
+    showcontrols=touchbuttons.add("SHOW TOUCH CONTROLS",7,35,-72,100,14,70,140,70,"TOGGLE","T","B")
+    showcontrols.toggled=system.inputs.touch
+    if storage.get("tog") then showcontrols.toggled=storage.get("tog")-1 end
+    touchbuttons.clicked=0
+  end
+  
+  update=function()
+    touchbuttons.update()
+    if touchbuttons.clicked==newgame then global.newgame() end
+    if touchbuttons.clicked==continuegame then global.continuegame() end
+    //if touchbuttons.clicked==exitgame then system.exit() end
+    if touchbuttons.clicked==showcontrols then storage.set("tog",showcontrols.toggled+1) end
+    //if touch.press then init() end // hacky check because of mobile version not working
+  end
+  
+  draw=function()
+    screen.setScale(global.SC,global.SC)
+    screen.drawSprite("title",0,0)
+    screen.setColor("#fc0")
+    shadowtext("Eddie's",0,37,20,"#d80")
+    shadowtext("Adventure",0,20,20,"#ddd")
+    screen.setScale(1,1)
+    screen.setAlpha(1)
+    touchbuttons.draw()
+    screen.setFont("EnterCommand")
+  end
+  
+  shadowtext=function(txt,x,y,sz,col)
+    screen.drawText(txt,x+1,y-2,sz,"222")
+    screen.drawText(txt,x-1,y-2,sz,"222")
+    screen.drawText(txt,x,y,sz,col)
+  end
+  
+end
+
+end()
+
+
+
+// file: zfuncs.ms
+function()
+pointInRect=function(px,py,x1,y1,w,h)
+  (px>=x1 and px<=x1+w and py>=y1 and py<=y1+h) 
+end
+
+rectsOverlap=function(x1,y1,w1,h1,x2,y2,w2,h2)
+  not (x2>x1+w1 or x2+w2<x1 or y2>(y1+h1) or (y2+h2)<y1)
+end
+
+sgn=function(v) (v>0)-(v<0) end
+
+pointNear=function(x1,y1,x2,y2) abs(x1-x2)<6 and abs(y1-y2)<6 end
+
+clamp=function(v,lo,hi) max(lo,min(v,hi)) end
+
+lerp=function(v1,v2,amt) (1-amt)*v1+amt*v2 end
+
+// Pass the following:
+// line - An array of [x1,y2,x2,y2]
+// circle - An array of [x,y,radius]
+lineCircleCollide=function(line,circle) 
+  //check to see if start or end points lie within circle 
+  if pointCircleCollide([line[0],line[1]], circle) then return true end
+  if pointCircleCollide([line[2],line[3]], circle) then return true end
+  //vector d
+  local dx=line[2]-line[0]
+  local dy=line[3]-line[1]
+  //vector lc
+  local lcx=circle[0]-line[0]
+  local lcy=circle[1]-line[1]
+  //project lc onto d, resulting in vector p
+  local dLen2=dx*dx+dy*dy // len2 of d
+  local px=dx
+  local py=dy
+  if dLen2>0 then
+    local dp=(lcx*dx+lcy*dy)/dLen2
+    px*=dp py*=dp
+  end
+  local near=[line[0]+px,line[1]+py]
+  //len2 of p
+  local pLen2=px*px+py*py
+  //check collision
+  return pointCircleCollide(near, circle) and pLen2<=dLen2 and (px*dx+py*dy)>=0
+end
+
+// Pass the following:
+// point - An array of [x,y]
+// circle - An array of [x,y,radius]
+pointCircleCollide=function(point, circle)
+  if circle[2]==0 then return false end
+  local dx=circle[0]-point[0]
+  local dy=circle[1]-point[1]
+  return dx*dx+dy*dy<=circle[2]*circle[2]
+end
+
+inputXDir=function() -keyboard.LEFT+keyboard.RIGHT or -gamepad.LEFT+gamepad.RIGHT end
+inputYDir=function() -keyboard.DOWN+keyboard.UP or -gamepad.DOWN+gamepad.UP end
+
+UTF=function(dec) String.fromCharCode(dec) end
+Chr=function(str) str.charCodeAt(0) end
+
+end()
+
+
+</script></html>
